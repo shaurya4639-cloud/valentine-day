@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine's Day ❤️</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:"Segoe UI", Arial;
+}
+
+body{
+ height:100vh;
+ overflow:hidden;
+ background:
+ radial-gradient(circle at top,#4b0000,#8b0000,#b22222);
+ color:white;
+}
+
+/* sections */
+.section{
+ display:none;
+ height:100vh;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:40px;
+}
+.section.active{
+ display:flex;
+}
+
+/* card */
+.card{
+ background:rgba(255,255,255,0.08);
+ backdrop-filter: blur(10px);
+ padding:40px;
+ border-radius:30px;
+ max-width:700px;
+ box-shadow:0 0 50px rgba(0,0,0,0.4);
+}
+
+/* button */
+button{
+ margin-top:30px;
+ padding:14px 36px;
+ border:none;
+ border-radius:40px;
+ background:#ff4d6d;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+}
+
+/* floating hearts */
+.heart{
+ position:absolute;
+ font-size:20px;
+ animation: fall linear infinite;
+ opacity:0.6;
+}
+
+@keyframes fall{
+ 0%{transform:translateY(-50px);}
+ 100%{transform:translateY(120vh);}
+}
+
+/* glow */
+.glow{
+ font-size:48px;
+ animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+ from{text-shadow:0 0 10px pink;}
+ to{text-shadow:0 0 30px red;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+let hearts=["❤️","💖","💘","💗"];
+for(let i=0;i<50;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(6+Math.random()*6)+"s";
+ document.body.appendChild(h);
+}
+</script>
+
+<script>
+function go(n){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById("p"+n).classList.add("active");
+}
+
+function check(){
+ let pass=document.getElementById("pass").value.toLowerCase();
+ if(pass==="june"){
+   document.getElementById("music").play();
+   go(2);
+ }else{
+   document.getElementById("err").innerText="Wrong answer ❤️ Try again";
+ }
+}
+</script>
+
+<!-- PASSWORD PAGE -->
+<div class="section active" id="p1">
+<div class="card">
+<h2>🔐 Unlock Our Valentine Story</h2>
+<p style="margin-top:15px;">
+Which month did we start chatting on Instagram?
+</p>
+
+<input id="pass" placeholder="Enter month"
+style="padding:12px;border-radius:25px;border:none;text-align:center;margin-top:20px;">
+
+<br>
+<button onclick="check()">Unlock ❤️</button>
+<p id="err" style="color:pink;margin-top:10px;"></p>
+</div>
+</div>
+
+<!-- 14 STORY PAGES -->
+
+<div class="section" id="p2"><div class="card"><h2>When I Met You ❤️</h2>
+<p>I didn’t know a random Free Fire match would change my world. For two months, my world existed inside that game
+The day you shared your Pinterest ID with me, it felt like you were opening a door from a game lobby into your real world — and letting me step inside.</p>
+<button onclick="go(3)">Next ❤️</button></div></div>
+
+<div class="section" id="p3"><div class="card"><h2>Your Smile 💖</h2>
+<p>Your smile isn’t just something I see — it’s something I feel.
+It has this quiet magic that melts my stress without even trying
+Jab tum smile karti ho na, sach bolu toh din thoda better ho jaata hai.
+Bas itna sa effect hai tumhari smile ka — simple, but special..</p>
+<button onclick="go(4)">Next ❤️</button></div></div>
+
+<div class="section" id="p4"><div class="card"><h2>The Way You Care 💘</h2>
+<p>Your care isn’t something you show off — it’s something I genuinely feel.
+Whether it’s a small moment or a bad day, you quietly stay by my side, and that’s what means the most to me.</p>
+<button onclick="go(5)">Next ❤️</button></div></div>
+
+<div class="section" id="p5"><div class="card"><h2>Your Strength 💞</h2>
+<p>Your strength is something I truly admire, You may not always see it, but the way you handle things quietly (kuch time muh bana ke).</p>
+<button onclick="go(6)">Next ❤️</button></div></div>
+
+<div class="section" id="p6"><div class="card"><h2>Your Kindness 🤍</h2>
+<p>Your kindness feels like the softest part of my world.
+The way you care makes me fall for you a little more every single day. 💕</p>
+<button onclick="go(7)">Next ❤️</button></div></div>
+
+<div class="section" id="p7"><div class="card"><h2>The Little Things 💗</h2>
+<p>It’s never the big, dramatic moments that stay with me the most. It’s the small things you do without even thinking — the way you check on me, the random texts, the way you remember little details I once mentioned. Those tiny gestures might feel ordinary to you, but to me, they mean everything. They show your effort, your care, and your presence. And honestly, it’s those quiet, simple moments that slowly turn into my favorite memories with you.</p>
+<button onclick="go(8)">Next ❤️</button></div></div>
+
+<div class="section" id="p8"><div class="card"><h2>Your Voice 💓</h2>
+<p>Your voice has this calm softness that instantly makes everything feel okay.
+Even when we’re not saying much, just hearing you is enough to mean something to me.</p>
+<button onclick="go(9)">Next ❤️</button></div></div>
+
+<div class="section" id="p9"><div class="card"><h2>My Safe Place 🫂</h2>
+<p>With you, I don’t feel the need to hide parts of myself or pretend to be stronger than I am. Around you, I can speak freely, laugh loudly,  or even stay quiet — and it all feels accepted. Being with you feels like coming home, and that’s why you’ll always be my safe place.</p>
+<button onclick="go(10)">Next ❤️</button></div></div>
+
+<div class="section" id="p10"><div class="card"><h2>Growing Together 🌹</h2>
+<p>Main tumse aage ya peeche nahi chalna chahta.
+Main bas tumhare saath-saath grow karna chahta hoon, life ke har phase mein — together, always ( wo alag baat hai mai abhi kuch nah kar raha )</p>
+<button onclick="go(11)">Next ❤️</button></div></div>
+
+<div class="section" id="p11"><div class="card"><h2>Choosing You 💕</h2>
+<p>No matter what happens, I choose you.</p>
+<p>Not just today — but every day.</p>
+<button onclick="go(12)">Next ❤️</button></div></div>
+
+<div class="section" id="p12"><div class="card"><h2>Our Story 📖</h2>
+<p>Our story didn’t start in a perfect way, but maybe that’s what makes it special.
+It began with random conversations and slowly turned into something we never expected.
+From small talks to long chats, we built something that feels real.
+There were normal days, funny moments, and even a few misunderstandings — but we stayed.
+We learned each other’s moods, habits, and little details.
+Somewhere between “hi” and “goodnight,” feelings quietly grew.
+It’s not a fairytale, it’s better — because it’s ours.
+We didn’t rush it, we let it grow naturally.
+And that’s why it feels strong, not temporary.
+Our story may have started randomly, but now it means everything to me.</p>
+<button onclick="go(13)">Next ❤️</button></div></div>
+
+<div class="section" id="p13"><div class="card"><h2>Forever With You ❤️</h2>
+<p>I don’t know what tomorrow holds.</p>
+<p>But I know I want you in it.</p>
+<button onclick="go(14)">Final ❤️</button></div></div> 
+
+<div class="section" id="p14"><div class="card">
+<div class="glow">Happy Valentine's Day ❤️</div>
+<p style="margin-top:20px;">
+</p>I can’t promise a perfect story.
+But I promise to stay, to try, to love you with honesty — and to choose you, again and again, no matter what.
+</div></div>
+
+</body>
+</html>
